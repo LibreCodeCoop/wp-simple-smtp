@@ -2,7 +2,7 @@ name: simple-smtp-e2e
 
 services:
   mariadb:
-    image: mariadb:11
+    image: mariadb:13
     environment:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: wordpress
@@ -12,7 +12,7 @@ services:
       retries: 20
 
   mailpit:
-    image: axllent/mailpit:v1.31.2
+    image: axllent/mailpit:v1.35.1
     environment:
       MP_SMTP_AUTH: "mailer:pa'ss"
       MP_SMTP_AUTH_ALLOW_INSECURE: "true"
@@ -20,7 +20,7 @@ services:
       - "8026:8025"
 
   wordpress:
-    image: wordpress:7.1-php8.3-apache
+    image: wordpress:7.2-php8.3-apache
     depends_on:
       mariadb:
         condition: service_healthy
