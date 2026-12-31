@@ -1,0 +1,32 @@
+version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
+updates:
+  - package-ecosystem: composer
+    directories:
+      - /
+      - /vendor-bin/lint
+      - /vendor-bin/phpcs
+      - /vendor-bin/phpstan
+      - /vendor-bin/phpunit
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: npm
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: docker-compose
+    directory: /tests/E2E
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
